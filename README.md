@@ -1,16 +1,16 @@
-# engine-google — Google AI Engine for studiolot
+# engine-google — Google AI Engine
 
 Engine wrapping the [Google Generative AI](https://ai.google.dev) API
-(google-genai SDK) behind studiolot's uniform Engine interface.
+(google-genai SDK) behind a uniform Engine interface.
 Generators call this Engine instead of importing the google-genai SDK
 directly. Supports Gemini models for text generation and vision tasks.
 
 ## Quick Start
 
 ```bash
-# Clone into a studiolot project
+# Clone into the project's engines folder
 git clone https://github.com/vivid-allusion/engine-google.git \
-  00_APPLICATIONS/ENGINES/engine-google/
+  .00_TOOLS/GENERATORS/ENGINES/engine-google/
 
 # Or pip install
 pip install git+https://github.com/vivid-allusion/engine-google.git
@@ -49,31 +49,29 @@ Get a key at https://aistudio.google.com/apikey
 
 ```
 engine-google/
-├── engine.py          ← Engine class wrapping google-genai SDK
-├── datatypes.py       ← InputFile, OutputFile, ProgressEvent, EngineError
-├── metadata.py        ← Zero-dependency identity constants
-├── __init__.py        ← Re-exports
-├── pyproject.toml     ← pip install definition
-├── requirements.txt   ← google-genai>=1.0
-├── endpoints/
-│   ├── IMG-Models/    ← .gitkeep (TOML catalog deferred to follow-up batch)
-│   ├── VID-Models/    ← .gitkeep
-│   ├── TXT-Models/    ← .gitkeep
-│   └── Vision-Models/ ← .gitkeep
-└── tests/
-    └── test_engine.py ← 20 unit tests
+├── engine_google/
+│   ├── engine.py          ← Engine class wrapping google-genai SDK
+│   ├── runner.py          ← parallel runner
+│   ├── retry_policy.py    ← guarded retries and circuit breaker
+│   ├── datatypes.py       ← InputFile, OutputFile, ProgressEvent, EngineError
+│   ├── metadata.py        ← Zero-dependency identity constants
+│   ├── __init__.py        ← Re-exports
+│   └── endpoints/
+│       ├── IMG-Models/    ← imagen-4.0.toml
+│       ├── VID-Models/    ← veo-3.1.toml
+│       ├── TXT-Models/    ← gemini-3.5-flash.toml
+│       └── Vision-Models/ ← gemini-3.5-flash-vision.toml
+├── tests/
+│   ├── test_engine.py
+│   ├── test_parallel_runner.py
+│   └── test_retry_policy.py
+├── pyproject.toml         ← pip install definition
+└── requirements.txt       ← google-genai>=1.0
 ```
-
-## Note
-
-The endpoint TOML catalog (model definitions) is deferred to a follow-up
-batch. The Engine scaffold is fully functional — TOML files can be dropped
-into `endpoints/` at any time without code changes.
 
 ## Contract
 
-See [ENGINE_CONTRACT.md](https://github.com/vivid-allusion/studiolot/blob/main/docs/architecture/ENGINE_CONTRACT.md)
-in the studiolot repo for the full Engine specification.
+See `docs/architecture/ENGINE_CONTRACT.md` in helmer-transceiver for the full Engine specification.
 
 ## License
 

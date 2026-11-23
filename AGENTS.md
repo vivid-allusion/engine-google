@@ -1,16 +1,16 @@
 ## Architecture: Engine SDK Wrapper
 
-This repo is an **Engine** in the studiolot ecosystem. It wraps the
+This repo is an **Engine** in the Helmer ecosystem. It wraps the
 **Google AI** API and exposes a uniform interface that Generators call.
 
 ### The layers
 
 ```
-studiolot (TUI) → Generator (script) → **Google AI Engine** → Provider API
+Helmer → Transceiver (helmer-transceiver) → Generator → **Google AI Engine** → Provider API
 ```
 
 Generators like Image Generator and Video Generator are SDK-agnostic. They
-discover this Engine, load it via `engine_loader.py`, and call
+The Transceiver discovers this Engine and loads it for them; they call
 `engine.run(inputs)`. This Engine handles all **Google AI**-specific logic.
 
 ### Contract
@@ -25,8 +25,8 @@ discover this Engine, load it via `engine_loader.py`, and call
   API key, invalid profile, provider auth rejection.
 - **`datatypes.py`** defines InputFile, OutputFile, ProgressEvent,
   EngineError. Single source of truth per Engine.
-- **`metadata.py`** is zero-dependency (stdlib only). studiolot imports this
-  (NOT engine.py) to read PROVIDER_NAME for the TUI label. This avoids
+- **`metadata.py`** is zero-dependency (stdlib only). Helmer imports this
+  (NOT engine.py) to read PROVIDER_NAME for the provider name. This avoids
   pulling in the **Google AI** SDK transitively.
 - **`endpoints/`** TOMLs are the canonical model catalog. One file per model,
   defining valid parameter ranges.
@@ -44,30 +44,30 @@ discover this Engine, load it via `engine_loader.py`, and call
 
 ### Engine discovery
 
-Generators find this Engine via `engine_loader.py`:
-- Repo directory: `engine-google` 
+The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py` in helmer-transceiver) finds this Engine:
+- Repo directory: `engine-google`
 - Python package: `engine_google`
-- `engine_loader.py` handles the hyphen→underscore mapping
-- Discovery order: local clone in `00_APPLICATIONS/ENGINES/` first, pip-installed package as fallback
+- The hyphen→underscore mapping is handled by the Transceiver
+- Discovery order: the project's `.00_TOOLS/GENERATORS/ENGINES/` first (also `~/.config/helmer-transceiver/engines`), pip-installed package as fallback
 
 ### Source File Map
 
 | File | Purpose |
 |------|---------|
 | `engine_google/engine.py` | Engine implementation — all SDK calls live here |
+| `engine_google/runner.py` | Parallel runner for the per-Markdown-file work |
+| `engine_google/retry_policy.py` | Guarded retries and circuit breaker |
 | `engine_google/datatypes.py` | InputFile, OutputFile, ProgressEvent, EngineError |
-| `engine_google/metadata.py` | Zero-dependency identity constants (studiolot reads this) |
+| `engine_google/metadata.py` | Zero-dependency identity constants (the Transceiver reads this) |
 | `engine_google/__init__.py` | Re-exports Engine + all datatypes |
 | `engine_google/endpoints/` | TOML model catalog (IMG/VID/TXT/Vision) |
-| `engine_google/profiles/standby/` | Publishable YAML profiles |
-| `tests/test_engine.py` | Unit tests |
+| `tests/test_engine.py` | Engine unit tests |
+| `tests/test_parallel_runner.py` | Parallel runner tests |
+| `tests/test_retry_policy.py` | Retry and breaker tests |
 | `pyproject.toml` | Package metadata, pip-installable |
 | `requirements.txt` | Provider SDK + dependencies |
 
 ### Reference
 
-Full contract: `~/Nextcloud/00-DEVELOPMENT/MISC_DEV_TOOLS/studiolot/docs/architecture/ENGINE_CONTRACT.md`
-
-### Session History
-
-- 2026-08-05 — Created AGENTS.md, .env.example, .gitignore
+Loader-side contract: `docs/architecture/ENGINE_CONTRACT.md` in helmer-transceiver (this repo's own engine rules above are gold).
+Session history: see [docs/HISTORY.md](docs/HISTORY.md).
