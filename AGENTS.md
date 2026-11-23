@@ -9,7 +9,7 @@ This repo is an **Engine** in the Helmer ecosystem. It wraps the
 Helmer → Transceiver (helmer-transceiver) → Generator → **Google AI Engine** → Provider API
 ```
 
-Generators like Image Generator and Video Generator are SDK-agnostic. They
+Generators like Image Generator and Video Generator are SDK-agnostic.
 The Transceiver discovers this Engine and loads it for them; they call
 `engine.run(inputs)`. This Engine handles all **Google AI**-specific logic.
 
