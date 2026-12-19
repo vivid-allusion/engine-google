@@ -71,7 +71,7 @@ engine-google/
 
 ## Contract
 
-See `docs/architecture/ENGINE_CONTRACT.md` in helmer-transceiver for the full Engine specification.
+See the Transceiver's engine contract for the full Engine specification.
 
 ## License
 

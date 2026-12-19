@@ -1,12 +1,12 @@
 ## Architecture: Engine SDK Wrapper
 
-This repo is an **Engine** in the Helmer ecosystem. It wraps the
+This repo is an **Engine** in the host app's ecosystem. It wraps the
 **Google AI** API and exposes a uniform interface that Generators call.
 
 ### The layers
 
 ```
-Helmer → Transceiver (helmer-transceiver) → Generator → **Google AI Engine** → Provider API
+Host app → Transceiver → Generator → **Google AI Engine** → Provider API
 ```
 
 Generators like Image Generator and Video Generator are SDK-agnostic.
@@ -25,7 +25,7 @@ The Transceiver discovers this Engine and loads it for them; they call
   API key, invalid profile, provider auth rejection.
 - **`datatypes.py`** defines InputFile, OutputFile, ProgressEvent,
   EngineError. Single source of truth per Engine.
-- **`metadata.py`** is zero-dependency (stdlib only). Helmer imports this
+- **`metadata.py`** is zero-dependency (stdlib only). The host app imports this
   (NOT engine.py) to read PROVIDER_NAME for the provider name. This avoids
   pulling in the **Google AI** SDK transitively.
 - **`endpoints/`** TOMLs are the canonical model catalog. One file per model,
@@ -44,7 +44,7 @@ The Transceiver discovers this Engine and loads it for them; they call
 
 ### Engine discovery
 
-The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py` in helmer-transceiver) finds this Engine:
+The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py`) finds this Engine:
 - Repo directory: `engine-google`
 - Python package: `engine_google`
 - The hyphen→underscore mapping is handled by the Transceiver
@@ -69,5 +69,5 @@ The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py` in helmer-transceive
 
 ### Reference
 
-Loader-side contract: `docs/architecture/ENGINE_CONTRACT.md` in helmer-transceiver (this repo's own engine rules above are gold).
+Loader-side contract: the Transceiver's engine contract (this repo's own engine rules above are gold).
 Session history: see [docs/HISTORY.md](docs/HISTORY.md).
