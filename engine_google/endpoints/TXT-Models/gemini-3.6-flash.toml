@@ -1,0 +1,13 @@
+id = "gemini-3.6-flash"
+label = "Gemini 3.6 Flash"
+category = "TXT"
+platform = "google"
+endpoint = "gemini-3.6-flash"
+description = "Google's latest fast-thinking model. Optimized for speed and efficiency across text generation, analysis, and reasoning tasks."
+
+[pricing]
+type = "real_time"
+# Earlier price $0.75 in / $3.75 out; its last day was 31 Dec 2026.
+input = 1.50
+output = 7.50
+currency = "USD per 1M tokens"

@@ -24,7 +24,7 @@ from pathlib import Path
 
 profile = {
     "platform": "google",
-    "endpoint": "gemini-2.0-flash",
+    "endpoint": "gemini-3.6-flash",
     "media_type": "text",
 }
 
@@ -57,10 +57,8 @@ engine-google/
 │   ├── metadata.py        ← Zero-dependency identity constants
 │   ├── __init__.py        ← Re-exports
 │   └── endpoints/
-│       ├── IMG-Models/    ← imagen-4.0.toml
-│       ├── VID-Models/    ← veo-3.1.toml
-│       ├── TXT-Models/    ← gemini-3.5-flash.toml
-│       └── Vision-Models/ ← gemini-3.5-flash-vision.toml
+│       ├── TXT-Models/    ← gemini-3.6-flash.toml
+│       └── Vision-Models/ ← gemini-3.6-flash-vision.toml
 ├── tests/
 │   ├── test_engine.py
 │   ├── test_parallel_runner.py

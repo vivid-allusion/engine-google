@@ -73,7 +73,7 @@ class TestMetadata:
 
 class TestEngineInitPurity:
     def test_init_stores_attributes(self):
-        profile = {"endpoint": "gemini-2.0-flash", "media_type": "text"}
+        profile = {"endpoint": "gemini-3.6-flash", "media_type": "text"}
         engine = Engine(profile, "/tmp/out")
         assert engine._profile == profile
         assert engine._output_dir == Path("/tmp/out")
@@ -84,7 +84,7 @@ class TestEngineInitPurity:
 
     def test_init_extracts_prefix_suffix(self):
         profile = {
-            "endpoint": "gemini-2.0-flash",
+            "endpoint": "gemini-3.6-flash",
             "prompt_prefix": "Summarize: ",
             "prompt_suffix": " Keep it brief.",
         }
@@ -103,13 +103,13 @@ class TestEnginePreflight:
     def test_missing_api_key_raises(self):
         mock_genai = MagicMock()
         with patch.dict("sys.modules", {"google": mock_genai, "google.genai": mock_genai}):
-            engine = Engine({"endpoint": "gemini-2.0-flash"}, "/tmp/out")
+            engine = Engine({"endpoint": "gemini-3.6-flash"}, "/tmp/out")
             with pytest.raises(EngineError, match="not set"):
                 engine.run([])
 
     def test_genai_not_installed_raises(self):
         with patch.dict("sys.modules", {"google": None}):
-            engine = Engine({"endpoint": "gemini-2.0-flash"}, "/tmp/out")
+            engine = Engine({"endpoint": "gemini-3.6-flash"}, "/tmp/out")
             with pytest.raises(EngineError, match="google-genai SDK not installed"):
                 engine.run([])
 
@@ -126,7 +126,7 @@ class TestEngineRun:
             mock_genai.types = mock_types
             with patch.dict("sys.modules", {"google": mock_genai, "google.genai": mock_genai}):
                 engine = Engine(
-                    {"endpoint": "gemini-2.0-flash", "media_type": "text"},
+                    {"endpoint": "gemini-3.6-flash", "media_type": "text"},
                     tmp_path,
                 )
                 results = engine.run([])
@@ -145,7 +145,7 @@ class TestEngineRun:
             progress_calls = []
             with patch.dict("sys.modules", {"google": mock_genai, "google.genai": mock_genai}):
                 engine = Engine(
-                    {"endpoint": "gemini-2.0-flash", "media_type": "text"},
+                    {"endpoint": "gemini-3.6-flash", "media_type": "text"},
                     tmp_path,
                     on_progress=progress_calls.append,
                 )
@@ -169,7 +169,7 @@ class TestEngineRun:
             with patch.dict("sys.modules", {"google": mock_genai, "google.genai": mock_genai}):
                 engine = Engine(
                     {
-                        "endpoint": "gemini-2.0-flash",
+                        "endpoint": "gemini-3.6-flash",
                         "media_type": "text",
                         "prompt_prefix": "PREFIX: ",
                         "prompt_suffix": " :SUFFIX",
@@ -191,7 +191,7 @@ class TestEngineRun:
             with patch.dict("sys.modules", {"google": mock_genai, "google.genai": mock_genai}):
                 engine = Engine(
                     {
-                        "endpoint": "gemini-2.0-flash",
+                        "endpoint": "gemini-3.6-flash",
                         "media_type": "text",
                         "prompt_prefix": "",
                         "prompt_suffix": "",
@@ -214,7 +214,7 @@ class TestEngineRun:
             mock_genai.Client.return_value = mock_client
             with patch.dict("sys.modules", {"google": mock_genai, "google.genai": mock_genai}):
                 engine = Engine(
-                    {"endpoint": "gemini-2.0-flash", "media_type": "text"},
+                    {"endpoint": "gemini-3.6-flash", "media_type": "text"},
                     tmp_path,
                 )
                 results = engine.run([InputFile(path=Path("b.md"), prompt="test")])
@@ -240,7 +240,7 @@ class TestEngineRun:
             mock_genai.Client.return_value = mock_client
             with patch.dict("sys.modules", {"google": mock_genai, "google.genai": mock_genai}):
                 engine = Engine(
-                    {"endpoint": "gemini-2.0-flash", "media_type": "text"},
+                    {"endpoint": "gemini-3.6-flash", "media_type": "text"},
                     tmp_path,
                 )
                 markdown_files = [
@@ -263,7 +263,7 @@ class TestEngineRun:
             mock_genai.Client.return_value = mock_client
             with patch.dict("sys.modules", {"google": mock_genai, "google.genai": mock_genai}):
                 engine = Engine(
-                    {"endpoint": "gemini-2.0-flash", "media_type": "text"},
+                    {"endpoint": "gemini-3.6-flash", "media_type": "text"},
                     tmp_path,
                 )
                 results = engine.run(
@@ -286,7 +286,7 @@ class TestEngineRun:
             mock_genai.Client.return_value = mock_client
             with patch.dict("sys.modules", {"google": mock_genai, "google.genai": mock_genai}):
                 engine = Engine(
-                    {"endpoint": "gemini-2.0-flash", "media_type": "text"},
+                    {"endpoint": "gemini-3.6-flash", "media_type": "text"},
                     tmp_path,
                 )
                 results = engine.run(
@@ -318,7 +318,7 @@ class TestEngineRun:
                 "google.genai.types": mock_types,
             }):
                 engine = Engine(
-                    {"endpoint": "gemini-2.0-flash-vision", "media_type": "vision"},
+                    {"endpoint": "gemini-3.6-flash-vision", "media_type": "vision"},
                     tmp_path,
                 )
                 engine.run([

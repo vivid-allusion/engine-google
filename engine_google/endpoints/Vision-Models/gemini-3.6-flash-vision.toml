@@ -1,0 +1,17 @@
+id = "gemini-3.6-flash-vision"
+label = "Gemini 3.6 Flash (Vision)"
+category = "VISION"
+platform = "google"
+endpoint = "gemini-3.6-flash"
+description = "Google's latest fast-thinking multimodal model. Analyzes images and video frames with text output. Same model as Gemini 3.6 Flash text — vision enabled via image Part attachments."
+
+[pricing]
+type = "real_time"
+# Earlier price $0.75 in / $3.75 out; its last day was 31 Dec 2026.
+input = 1.50
+output = 7.50
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
