@@ -44,7 +44,7 @@ The Transceiver discovers this Engine and loads it for them; they call
 
 ### Engine discovery
 
-The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py`) finds this Engine:
+The Transceiver (`hthc/engines.py`, `hthc/engine_registry.py`) finds this Engine:
 - Repo directory: `engine-google`
 - Python package: `engine_google`
 - The hyphen→underscore mapping is handled by the Transceiver
