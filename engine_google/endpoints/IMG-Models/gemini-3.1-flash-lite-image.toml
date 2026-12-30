@@ -1,0 +1,9 @@
+id = "gemini-3.1-flash-lite-image"
+label = "Nano Banana 2 Lite"
+category = "IMG"
+platform = "google"
+endpoint = "gemini-3.1-flash-lite-image"
+
+[pricing]
+base_cost = 0.0336
+currency = "USD"

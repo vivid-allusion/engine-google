@@ -88,6 +88,18 @@ class Engine:
                     model=endpoint,
                     contents=contents,
                 )
+                if media_type == "image":
+                    data, suffix = self._picture(response)
+                    dest = self._output_dir / f"{self._now_string()}-{item.path.stem}-{idx}{suffix}"
+                    dest.write_bytes(data)
+                    output = OutputFile(
+                        source_path=item.path,
+                        path=dest,
+                        status="ok",
+                        media_type=media_type,
+                    )
+                    results.append(output)
+                    continue
 
                 if not response.text:
                     output = OutputFile(
@@ -157,7 +169,7 @@ class Engine:
 
         parts: list = [types.Part.from_text(text=prompt)]
 
-        if media_type == "vision" and item.reference_urls:
+        if media_type in ("vision", "image") and item.reference_urls:
             for url in item.reference_urls:
                 parts.append(
                     types.Part.from_uri(
@@ -167,6 +179,14 @@ class Engine:
                 )
 
         return parts
+
+    def _picture(self, response) -> tuple[bytes, str]:
+        for candidate in response.candidates or []:
+            for part in (candidate.content.parts if candidate.content else None) or []:
+                if part.inline_data and part.inline_data.data:
+                    jpeg = part.inline_data.mime_type == "image/jpeg"
+                    return part.inline_data.data, ".jpg" if jpeg else ".png"
+        raise RuntimeError("No picture returned from Google AI")
 
     def _make_clip(self, client, prompt: str, item: InputFile) -> bytes:
         inputs = [{"type": "text", "text": prompt}] + [

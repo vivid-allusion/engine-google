@@ -1,0 +1,9 @@
+id = "gemini-nano-banana-2.1"
+label = "Nano Banana 2.1"
+category = "IMG"
+platform = "google"
+endpoint = "gemini-nano-banana-2.1"
+
+[pricing]
+base_cost = 0.0336
+currency = "USD"

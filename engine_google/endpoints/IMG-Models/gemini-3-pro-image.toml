@@ -1,0 +1,9 @@
+id = "gemini-3-pro-image"
+label = "Nano Banana Pro"
+category = "IMG"
+platform = "google"
+endpoint = "gemini-3-pro-image"
+
+[pricing]
+base_cost = 0.134
+currency = "USD"

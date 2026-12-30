@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rewrite the TXT, Vision and VID model catalogues from Google's public docs pages."""
+"""Rewrite the TXT, Vision, IMG and VID model catalogues from Google's public docs pages."""
 
 import argparse
 import json
@@ -41,10 +41,14 @@ def answers_in_text(page: str) -> bool:
     )
 
 
-def price(section: str, row: str) -> float:
+def paid(section: str, row: str) -> str:
     # The first such row is the Standard table's, its last cell the paid tier.
     html = re.search(rf"<tr>(?:(?!</tr>).)*?{row} price.*?</tr>", section, re.S)[0]
-    cell = re.findall(r"<t[hd]>(.*?)</t[hd]>", html, re.S)[-1]
+    return re.findall(r"<t[hd]>(.*?)</t[hd]>", html, re.S)[-1]
+
+
+def price(section: str, row: str) -> float:
+    cell = paid(section, row)
     # A dated change names the new price with "starting"; a prompt-size tier lists the lower first.
     amount = re.search(r"\$([\d.]+) starting", cell) or re.search(r"\$([\d.]+)", cell)
     return float(amount[1])
@@ -101,6 +105,36 @@ currency = "USD per second"
     return files
 
 
+def image_files(models: str, pricing: str, docs: Path | None) -> dict[str, str]:
+    files = {}
+    table = re.split(r"(?m)^## ", models.split("## Generative media models", 1)[1])[0]
+    for row in re.findall(r"<tr>.*?</tr>", table, re.S):
+        link = re.search(r"\[([^\]]+)\]\(/docs/models/([a-z0-9.-]+)\)", row)
+        if not link:
+            continue
+        page = read(f"models/{link[2]}.md", docs)
+        if "Image" not in re.search(r"\*\*Output\*\*\s+([^\n]*)", page)[1]:
+            continue
+        model = re.findall(r"`([^`]+)`", row)[-1]
+        section = re.search(
+            rf"(?ms)^## [^\n]*? \{{#{re.escape(model)}\}}$(.*?)(?=^## |\Z)", pricing
+        )[1]
+        # The default 1K picture; the oldest model has one size and says "per image".
+        cost = re.search(r"\$([\d.]+) per (?:1K|image)", paid(section, "Output"))[1]
+        files[f"IMG-Models/{model}.toml"] = f"""\
+id = "{model}"
+label = {json.dumps(link[1], ensure_ascii=False)}
+category = "IMG"
+platform = "google"
+endpoint = "{model}"
+
+[pricing]
+base_cost = {float(cost)}
+currency = "USD"
+"""
+    return files
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--docs", type=Path, help="read saved pages from this folder")
@@ -111,6 +145,7 @@ def main() -> None:
     for model in listed_ids(models):
         if answers_in_text(read(f"models/{model}.md", docs)):
             files.update(tomls(model, pricing))
+    files.update(image_files(models, pricing, docs))
     files.update(video_files(models, pricing, docs))
     # A changed page layout must not empty the catalogue.
     if not files:

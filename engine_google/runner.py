@@ -106,6 +106,19 @@ def run_item(engine, client, item, idx, total, state) -> list[OutputFile]:
             ),
             prefix,
         )
+        if media_type == "image":
+            data, suffix = engine._picture(response)
+            dest = engine._output_dir / f"{engine._now_string()}-{item.path.stem}-{idx}{suffix}"
+            dest.write_bytes(data)
+            state.note_success()
+            return [
+                OutputFile(
+                    source_path=item.path,
+                    path=dest,
+                    status="ok",
+                    media_type=media_type,
+                )
+            ]
 
         if not response.text:
             state.note_success()
