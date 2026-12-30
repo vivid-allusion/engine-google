@@ -345,3 +345,25 @@ class TestImports:
         assert OutputFile is not None
         assert ProgressEvent is not None
         assert EngineError is not None
+
+
+class TestVideo:
+    def test_video_clip_saved_as_mp4(self, tmp_path):
+        import base64
+
+        video = MagicMock(data=base64.b64encode(b"clip").decode())
+        client = MagicMock()
+        client.interactions.create.return_value = MagicMock(
+            status="completed", output_video=video
+        )
+        profile = {"endpoint": "gemini-omni-1.2-flash", "media_type": "video"}
+        src = tmp_path / "shot.md"
+        item = InputFile(path=src, prompt="a fox", reference_urls=["https://x/y.jpg"])
+        with patch("google.genai.Client", return_value=client):
+            out = Engine(profile, tmp_path, api_key="k").run([item])[0]
+        assert out.status == "ok" and out.path.suffix == ".mp4"
+        assert out.path.read_bytes() == b"clip"
+        kwargs = client.interactions.create.call_args.kwargs
+        assert kwargs["model"] == "gemini-omni-1.2-flash"
+        assert kwargs["input"][1]["uri"] == "https://x/y.jpg"
+        client.models.generate_content.assert_not_called()

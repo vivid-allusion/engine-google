@@ -1,4 +1,6 @@
+import base64
 import os
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -70,6 +72,17 @@ class Engine:
                 continue
 
             try:
+                if media_type == "video":
+                    dest = self._output_dir / f"{self._now_string()}-{item.path.stem}-{idx}.mp4"
+                    dest.write_bytes(self._make_clip(client, prompt, item))
+                    output = OutputFile(
+                        source_path=item.path,
+                        path=dest,
+                        status="ok",
+                        media_type=media_type,
+                    )
+                    results.append(output)
+                    continue
                 contents = self._build_contents(prompt, item, media_type)
                 response = client.models.generate_content(
                     model=endpoint,
@@ -154,6 +167,25 @@ class Engine:
                 )
 
         return parts
+
+    def _make_clip(self, client, prompt: str, item: InputFile) -> bytes:
+        inputs = [{"type": "text", "text": prompt}] + [
+            {"type": "image", "uri": url, "mime_type": "image/jpeg"}
+            for url in item.reference_urls
+        ]
+        interaction = client.interactions.create(
+            model=self._profile["endpoint"],
+            input=inputs,
+            response_modalities=["video"],
+            background=True,
+        )
+        while interaction.status in ("in_progress", "requires_action"):
+            time.sleep(5)
+            interaction = client.interactions.get(interaction.id)
+        video = interaction.output_video
+        if interaction.status != "completed" or not video or not video.data:
+            raise RuntimeError(f"No video returned from Google AI ({interaction.status})")
+        return base64.b64decode(video.data)
 
     def _emit(self, message: str, level: str = "info"):
         if self._on_progress:

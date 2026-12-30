@@ -81,6 +81,22 @@ def run_item(engine, client, item, idx, total, state) -> list[OutputFile]:
             )
         ]
     try:
+        if media_type == "video":
+            dest = engine._output_dir / f"{engine._now_string()}-{item.path.stem}-{idx}.mp4"
+            dest.write_bytes(
+                request_with_retry(
+                    engine, lambda: engine._make_clip(client, prompt, item), prefix
+                )
+            )
+            state.note_success()
+            return [
+                OutputFile(
+                    source_path=item.path,
+                    path=dest,
+                    status="ok",
+                    media_type=media_type,
+                )
+            ]
         contents = engine._build_contents(prompt, item, media_type)
         response = request_with_retry(
             engine,

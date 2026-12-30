@@ -1,0 +1,10 @@
+id = "gemini-omni-1.2-flash"
+label = "Gemini Omni 1.2 Flash"
+category = "VID"
+platform = "google"
+endpoint = "gemini-omni-1.2-flash"
+
+[pricing]
+type = "real_time"
+cost_per_second = 0.07
+currency = "USD per second"

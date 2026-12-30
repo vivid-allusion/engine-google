@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rewrite the TXT and Vision model catalogues from Google's public docs pages."""
+"""Rewrite the TXT, Vision and VID model catalogues from Google's public docs pages."""
 
 import argparse
 import json
@@ -78,21 +78,47 @@ currency = "USD per 1M tokens"
     return files
 
 
+def video_files(models: str, pricing: str, docs: Path | None) -> dict[str, str]:
+    files = {}
+    # Genie 4 streams worlds, not clips, and is not an Omni page.
+    for page in dict.fromkeys(re.findall(r"\(/docs/models/(gemini-omni-[a-z0-9.-]+)\)", models)):
+        text = read(f"models/{page}.md", docs)
+        model = re.search(r"\*\*Gemini API\*\*\s+`([^`]+)`", text)[1]
+        label = re.search(rf"(?m)^## ([^\n]*?) \{{#{re.escape(model)}\}}$", pricing)[1]
+        per_second = re.search(r"approximately \$([\d.]+) per second", text)[1]
+        files[f"VID-Models/{model}.toml"] = f"""\
+id = "{model}"
+label = {json.dumps(label, ensure_ascii=False)}
+category = "VID"
+platform = "google"
+endpoint = "{model}"
+
+[pricing]
+type = "real_time"
+cost_per_second = {float(per_second):.2f}
+currency = "USD per second"
+"""
+    return files
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--docs", type=Path, help="read saved pages from this folder")
     docs = parser.parse_args().docs
     pricing = read("pricing.md", docs)
+    models = read("models.md", docs)
     files = {}
-    for model in listed_ids(read("models.md", docs)):
+    for model in listed_ids(models):
         if answers_in_text(read(f"models/{model}.md", docs)):
             files.update(tomls(model, pricing))
+    files.update(video_files(models, pricing, docs))
     # A changed page layout must not empty the catalogue.
     if not files:
         raise SystemExit("No text models found; nothing changed.")
     for old in ENDPOINTS.glob("*-Models/*.toml"):
         old.unlink()
     for path, text in files.items():
+        (ENDPOINTS / path).parent.mkdir(exist_ok=True)
         (ENDPOINTS / path).write_text(text, encoding="utf-8")
 
 
