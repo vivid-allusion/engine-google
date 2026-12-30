@@ -1,0 +1,12 @@
+id = "gemini-helium"
+label = "Gemini Helium"
+category = "TXT"
+platform = "google"
+endpoint = "gemini-helium"
+description = "Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks, featuring a unified 1M-token context window, five configurable thinking levels, and automatic video processing by default."
+
+[pricing]
+type = "real_time"
+input = 1.50
+output = 7.50
+currency = "USD per 1M tokens"

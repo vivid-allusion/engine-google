@@ -1,0 +1,12 @@
+id = "gemini-4-hydrogen"
+label = "Gemini Hydrogen"
+category = "TXT"
+platform = "google"
+endpoint = "gemini-4-hydrogen"
+description = "Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows, featuring a unified 1M-token context window and long-decode generation up to 1M tokens."
+
+[pricing]
+type = "real_time"
+input = 1.50
+output = 7.50
+currency = "USD per 1M tokens"

@@ -1,0 +1,12 @@
+id = "gemini-3.8-flash"
+label = "Gemini 3.8 Flash"
+category = "TXT"
+platform = "google"
+endpoint = "gemini-3.8-flash"
+description = "Our most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows."
+
+[pricing]
+type = "real_time"
+input = 1.50
+output = 7.50
+currency = "USD per 1M tokens"

@@ -1,0 +1,12 @@
+id = "gemini-3-flash-preview"
+label = "Gemini 3 Flash Preview"
+category = "TXT"
+platform = "google"
+endpoint = "gemini-3-flash-preview"
+description = "Our legacy Flash model, providing baseline speed and intelligence."
+
+[pricing]
+type = "real_time"
+input = 0.50
+output = 3.00
+currency = "USD per 1M tokens"

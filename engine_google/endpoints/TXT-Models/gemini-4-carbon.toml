@@ -1,0 +1,12 @@
+id = "gemini-4-carbon"
+label = "Gemini Carbon"
+category = "TXT"
+platform = "google"
+endpoint = "gemini-4-carbon"
+description = "Our most capable reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, high factual accuracy, autonomous multi-step agents, and long-decode generation up to 1M tokens."
+
+[pricing]
+type = "real_time"
+input = 4.00
+output = 20.00
+currency = "USD per 1M tokens"

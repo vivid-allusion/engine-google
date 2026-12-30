@@ -57,8 +57,10 @@ engine-google/
 │   ├── metadata.py        ← Zero-dependency identity constants
 │   ├── __init__.py        ← Re-exports
 │   └── endpoints/
-│       ├── TXT-Models/    ← gemini-3.6-flash.toml
-│       └── Vision-Models/ ← gemini-3.6-flash-vision.toml
+│       ├── TXT-Models/    ← <model>.toml, one per model
+│       └── Vision-Models/ ← <model>-vision.toml
+├── scripts/
+│   └── refresh_models.py  ← rewrites both folders from Google's docs
 ├── tests/
 │   ├── test_engine.py
 │   ├── test_parallel_runner.py

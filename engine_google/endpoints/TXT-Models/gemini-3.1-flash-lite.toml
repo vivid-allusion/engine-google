@@ -1,0 +1,12 @@
+id = "gemini-3.1-flash-lite"
+label = "Gemini 3.1 Flash-Lite"
+category = "TXT"
+platform = "google"
+endpoint = "gemini-3.1-flash-lite"
+description = "A cost-efficient model, optimized for high-volume agentic tasks, translation, and simple data processing."
+
+[pricing]
+type = "real_time"
+input = 0.25
+output = 1.50
+currency = "USD per 1M tokens"

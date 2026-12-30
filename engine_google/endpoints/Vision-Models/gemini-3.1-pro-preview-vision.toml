@@ -1,0 +1,12 @@
+id = "gemini-3.1-pro-preview-vision"
+label = "Gemini 3.1 Pro Preview (Vision)"
+category = "VISION"
+platform = "google"
+endpoint = "gemini-3.1-pro-preview"
+description = "Our 3rd generation Pro model, built for multimodal understanding, agentic capabilities, and vibe-coding."
+
+[pricing]
+type = "real_time"
+input = 2.00
+output = 12.00
+currency = "USD per 1M tokens"

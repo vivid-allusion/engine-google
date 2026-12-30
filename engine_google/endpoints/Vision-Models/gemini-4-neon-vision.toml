@@ -1,0 +1,12 @@
+id = "gemini-4-neon-vision"
+label = "Gemini Neon (Vision)"
+category = "VISION"
+platform = "google"
+endpoint = "gemini-4-neon"
+description = "Brings frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows, featuring a unified 1M-token context window and long-decode generation up to 1M tokens."
+
+[pricing]
+type = "real_time"
+input = 3.00
+output = 15.00
+currency = "USD per 1M tokens"
